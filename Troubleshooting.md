@@ -16,3 +16,9 @@ See [Issue 40](https://github.com/OllisGit/OctoPrint-PrintJobHistory/issues/40) 
 
 ## SQLite3
 ... TODO
+
+# Import of PrintHistory Data
+If your using the Plugin "PrintHistory (PH)" and you want to import the data in "PrintJobHistory (PJH)" you have a couple of options:
+- Manually create a new CSV-File, based on the PJH sample. Copy & Paste the data from PH to PJH structure
+- Use an excel-file. First worksheet include the PH data and the second worksheet the PJH structure. Add some "formulars" to convert the PH data to PJH data
+- Use a shell script, provided by @mkuf: https://gist.github.com/mkuf/5afd96404e980e7f0988103da934cf46
