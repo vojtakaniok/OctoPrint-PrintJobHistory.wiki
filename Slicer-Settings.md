@@ -57,3 +57,9 @@ G321
 + 10 other gcode lines in a row
 ```
 Result: Slicer-Settings include 4 keys
+
+# Future features (only ideas)
+- Store only selected key-values
+- Query a job for keys
+- Compare job slicer-settings
+- ...
