@@ -15,7 +15,11 @@ apt install zlib1g-dev libjpeg8-dev
 See [Issue 40](https://github.com/OllisGit/OctoPrint-PrintJobHistory/issues/40) for more details.
 
 ## SQLite3
-... TODO
+Error: ```ImportError: No module named _sqlite3```
+
+On FreeBSD
+```pkg install py27-sqlite3-2.7.18_7```
+see #48
 
 # Import of PrintHistory Data
 If your using the Plugin "PrintHistory (PH)" and you want to import the data in "PrintJobHistory (PJH)" you have a couple of options:
