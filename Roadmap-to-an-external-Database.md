@@ -13,8 +13,11 @@ The following tasks describe the way which is needed to use external databases
 - [ ] UI: Select-Option to select different OP-Instances
 
 - [ ] Upgrade mechanism
-  - [ ] On startup: check with database scheme is used in external DB. Ask user what to do -> disable Plugin
+  - [ ] On startup: check which database scheme is used in external DB. Ask user what to do, show him the 'Alter-Script' -> disable Plugin if not matched! All OP-Server needs to be used the same DB Scheme
 
 
+# Ideas
+- [ ] ...
 
-Ideas
+# Images
+![SettingsDialog](https://raw.githubusercontent.com/OllisGit/OctoPrint-PrintJobHistory/master/wiki-images/settingsdialog-storage.png)
