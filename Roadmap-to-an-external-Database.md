@@ -3,6 +3,7 @@ The following tasks describe the way which is needed to use external databases
 # ToDo
 
 - [ ] Move Snapshot and Images from filesystem to database storage
+  - [ ] Implement local image cache
 
 - [x] Implement Database-Settings dialog
   - [ ] Copy printjob-data from one database to an other database
