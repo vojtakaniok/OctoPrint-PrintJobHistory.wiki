@@ -10,6 +10,7 @@ The following tasks describe the way which is needed to use external databases
   - [ ] Fix ResetSettingsUtils.js to support nested properties
 
 - [ ] Modify database model to collect OP-Instance Id/Key/Name
+  - [ ] Implement renaming function
 
 - [ ] UI: Select-Option to select different OP-Instances
 
