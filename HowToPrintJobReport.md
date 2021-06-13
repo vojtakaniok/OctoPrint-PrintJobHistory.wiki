@@ -110,4 +110,4 @@ You have full access of the "injected" Python-Objects (like [PrintJobModel.py](h
 
 
 # Default Single Report
-TODO Screenshot
+![DefaultSinglePageReport](images/DefaultSinglePageReport.png "DefaultSinglePageReport")
