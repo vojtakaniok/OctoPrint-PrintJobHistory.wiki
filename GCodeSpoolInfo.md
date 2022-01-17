@@ -49,6 +49,7 @@ This is output from a two-extruder job:
 # hmmm...what format should be implemented and what slicer will be supported or which feature-options do we have in the slicer
 
 # CURA-Options
+http://files.fieldofview.com/cura/Replacement_Patterns.html
 "Out-of-the-box"
 ```
 ```
