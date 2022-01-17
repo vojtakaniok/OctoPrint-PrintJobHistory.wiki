@@ -50,6 +50,7 @@ This is output from a two-extruder job:
 
 # CURA-Options
 http://files.fieldofview.com/cura/Replacement_Patterns.html
+
 "Out-of-the-box"
 ```
 ```
