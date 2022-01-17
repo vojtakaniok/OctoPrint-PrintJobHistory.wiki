@@ -49,12 +49,32 @@ This is output from a two-extruder job:
 # hmmm...what format should be implemented and what slicer will be supported or which feature-options do we have in the slicer
 
 # CURA-Options
+"Out-of-the-box"
+```
+```
+Addition config:
+```
+```
 ...
 
 # Prusa-Options
+"Out-of-the-box"
+```
+```
+Addition config:
+```
+```
+
 ...
 
 # Simplify3D
+"Out-of-the-box"
+```
+```
+Addition config:
+```
+```
+
 ...
 
 # Other - Slicer Options
