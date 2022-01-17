@@ -48,4 +48,15 @@ This is output from a two-extruder job:
 
 # hmmm...what format should be implemented and what slicer will be supported or which feature-options do we have in the slicer
 
+# CURA-Options
+...
+
+# Prusa-Options
+...
+
+# Simplify3D
+...
+
+# Other - Slicer Options
+...
 
