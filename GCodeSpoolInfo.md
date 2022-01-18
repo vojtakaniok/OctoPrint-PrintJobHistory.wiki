@@ -11,6 +11,12 @@
 - Spool weight
 - Density
 
+## Additional Attributes delivered from other plugins
+- Nozzel/Bed Temperatures
+- total Layercount
+- (thumbnail)
+
+
 ## How can we get this?
 - 3rd party plugin like https://github.com/NilsRo/OctoPrint-SlicerEstimator#custom-metadata
 - Parse the gcode by our own 
@@ -53,11 +59,27 @@ http://files.fieldofview.com/cura/Replacement_Patterns.html
 
 "Out-of-the-box"
 ```
+- Spool name  {material_name}
+- Material  {material_type}
+- Diameter  {material_diameter}
+- Colorname  N/A
+- Used length N/A 
+- Vendor  {material_brand}
+- Spool cost  N/A
+- Spool weight N/A
+- Density N/A
+- Nozzel Temperature  {material_print_temperature}
+- Bed Temperatures  {material_bed_temperature}
+- total Layercount  N/A
+- (thumbnail) only with PreScript, see https://github.com/mriscoc/Marlin_Ender3v2/wiki/How-to-generate-a-gcode-preview#octoprint
 ```
 Addition config:
 ```
 ```
 ...
+
+## Multi-Tool handling
+???
 
 # Prusa-Options
 "Out-of-the-box"
