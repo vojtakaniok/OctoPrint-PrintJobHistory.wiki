@@ -1,28 +1,50 @@
 
 - [Summmary](#summmary)
-- [Customize the single Print Job Report](#customize-the-single-print-job-report)
+- [Customize a "Print Job Report"](#customize-a-print-job-report)
   - [Download the default template](#download-the-default-template)
-  - [Changing the content](#changing-the-content)
+  - [Modify the template](#modify-the-template)
     - [Rendering](#rendering)
     - [Template Context](#template-context)
       - [Overview of the Template-Context Objects](#overview-of-the-template-context-objects)
         - [printJobModelAsJson](#printjobmodelasjson)
+  - [Upload the template](#upload-the-template)
+    - [Direct Editing](#direct-editing)
+      - [Install/Configure VS Code - Extension](#installconfigure-vs-code---extension)
 - [Default Single Report](#default-single-report)
 
 # Summmary
-This page gives you some informations how you can customize the Print-Reports
+This page gives you some informations how you can customize the "Print Job Reports" (see sample of the [Default Single Report](#default-single-report) below).
 
-# Customize the single Print Job Report
+Since Version 1.17.0 you can create reports for a single print job, for all print jobs or for selected jobs.
 
-You can create a PrintJob Report for a single PrintJob. Open a PrintJob from the "Print Job History" - Tab and press "Report".
+For that reason you can edit two different report templates:
+- singlePrintJobReport: Used when you open a print job and click on "Report"
+- multiPrintJobReport: Used from the print job overview table. Also used when you only select a single job from the table and click on "only selected (1)". 
+
+>Hint: The "singlePrintJob" is not included in "multiPrintJobReport"-Template. Theses are independent templates.
+
+
+# Customize a "Print Job Report"
+
+There is no WYSIWYG-Editor!
 
 The Report is created with the OctoPrint build in Template Engine Jinja2 (https://jinja.palletsprojects.com/en/3.0.x/templates/)
+
+You can replace the default templates with you own templates.
+
+To do that, you need to do the followong steps:
+
+1. Download the default template
+2. Modify the template with a text editor (don't use ms-word, because we new a "raw" textfile. E.g. use VS Code)
+3. Upload the template
+
+or you can use [Direct Editing](#direct-editing)
 
 ## Download the default template
 In the plugin settings you can download the currently assigned Report-Template (or reset to the default template, if your custom template is not working).
 
 You can customize the template and upload it again.
-## Changing the content
+##  Modify the template
 
 You can do whatever you want!
 
@@ -55,7 +77,6 @@ You have full access of the "injected" Python-Objects (like [PrintJobModel.py](h
 |                     |                                  | {{ printJobModel.printStartDateTime.strftime('%Y-%m-%d %H:%M') }} |
 | printJobModelAsJson | JSON-Dictionary of PrintJobModel (see below)| {{ printJobModelAsJson["fileSizeFormatted"] }}                    |
 |                     |                                  | {{ printJobModelAsJson["filamentModels"]["total"]["spoolName"] }} |
-
 
 
 ##### printJobModelAsJson
@@ -123,5 +144,51 @@ You have full access of the "injected" Python-Objects (like [PrintJobModel.py](h
 ```
 
 
+## Upload the template
+
+You can use the upload feature in the plugin settings or you can also use "direct editing".
+
+### Direct Editing
+
+For direct editing you need the following tools:
+
+- A remote running OctoprintServer
+- SFTP-Client 
+- Text Editor
+
+The following chapters desribes how you setup your environment with teh following tools:
+
+- OctoPrint with OctoPi-Image
+- VS Code
+- VS Code - Extension: "SFTP - sftp sync extension for VS Code, by liximomo"
+- Optional: VS Code - Extension: "Better Jinja, by Samuel Colvin"
+
+#### Install/Configure VS Code - Extension
+
+- Create an empty folder on your system e.g. ```PrintJobReportTemplates```
+- Install the SFTP Extension in VS Code
+- Do a restart and open the newly created folder
+- From ```Command Pallatte...``` chose ```SFTP: Config``` and enter your connection settings (remotePath could be the dafault "/")
+```json
+{
+    "name": "myOctoprint",
+    "host": "192.168.178.37",
+    "protocol": "sftp",
+    "port": 22,
+    "username": "pi",
+    "remotePath": "/",
+    "uploadOnSave": true
+}
+```
+- Click on the ```Paper & Cloud``` symbol from the left side menu
+- Doublle click on the newly created connection and after entering the password you can see the directory structure of the PI. 
+![SFTP Explorer](images/SFTP-Explorer.png "SFTP Explorer")
+- Navigate to ```/home/pi/oprint/lib/python3.7/site-packages/octoprint_PrintJobHistory/templates/```
+- Right click on ```PrintJobHistory_defaultSinglePrintJobReport.jinja2``` and select ```Edit in local```
+- Now you can modify the template in VS Code and after saving the file you can direcly see the result in the browser (after reloading the page)
+- Open the browser ```http://192.168.178.37/plugin/PrintJobHistory/singlePrintJobReport/27```
+
+
 # Default Single Report
+
 ![DefaultSinglePageReport](images/DefaultSinglePageReport.png "DefaultSinglePageReport")
